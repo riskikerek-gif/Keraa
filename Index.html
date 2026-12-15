@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Untuk Kamu ❤️</title>
+<title>Until We Meet Again 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
-
 * {
   margin: 0;
   padding: 0;
@@ -21,130 +21,164 @@ html {
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: #fff0f5;
-  color: #713d54;
+  color: white;
+  background: #170d25;
   overflow-x: hidden;
 }
 
-section {
-  padding: 80px 20px;
-  text-align: center;
+/* BACKGROUND UNGU BERGERAK */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    -45deg,
+    #160d25,
+    #49266b,
+    #a77bd1,
+    #321747,
+    #c6a0eb
+  );
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
 }
 
-h1, h2 {
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* BINTANG */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  color: #fff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity: .2; transform: scale(.7);}
+  to {
+    opacity: 1;
+    transform: scale(1.4);
+    text-shadow: 0 0 15px #e4baff;
+  }
+}
+
+/* SECTION */
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+  position: relative;
+}
+
+h1, h2, h3 {
   font-family: 'Great Vibes', cursive;
-  color: #e75480;
+  color: #eccdff;
+  text-shadow: 0 0 15px #d7a5ff;
+}
+
+h1 {
+  font-size: clamp(60px, 12vw, 100px);
 }
 
 h2 {
-  font-size: 48px;
-  margin-bottom: 20px;
+  font-size: 55px;
+  margin-bottom: 25px;
 }
 
 p {
-  line-height: 1.9;
-}
-
-/* BACKGROUND */
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 30px;
-  background:
-    linear-gradient(135deg, rgba(255,182,193,.75), rgba(255,240,245,.85)),
-    radial-gradient(circle at center, #fff, #ffb6c9);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero h1 {
-  font-size: clamp(55px, 12vw, 95px);
-  animation: fade 2s ease;
-}
-
-.hero p {
-  max-width: 550px;
-  margin: 15px auto 25px;
+  line-height: 2;
+  font-size: 14px;
 }
 
 button {
   border: none;
-  background: #e75480;
-  color: white;
-  padding: 14px 30px;
   border-radius: 30px;
-  font-size: 15px;
+  padding: 15px 30px;
+  margin: 10px;
+  color: white;
+  font-family: 'Poppins';
+  font-weight: 600;
+  background: linear-gradient(90deg,#9955ca,#d3a3f5);
+  box-shadow: 0 0 25px #d6a5ff66;
   cursor: pointer;
   transition: .3s;
-  box-shadow: 0 5px 20px #e7548055;
 }
 
 button:hover {
   transform: scale(1.08);
-  background: #c93668;
+  box-shadow: 0 0 35px #e7c4ff;
 }
 
-.heart {
-  position: fixed;
-  bottom: -30px;
-  z-index: 10;
-  pointer-events: none;
-  animation: naik 7s linear forwards;
-  opacity: .7;
+/* PEMBUKA */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 30px;
 }
 
-@keyframes naik {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+.hero p {
+  max-width: 550px;
+  margin: 20px auto;
 }
 
-@keyframes fade {
-  from {opacity:0; transform:translateY(30px);}
-  to {opacity:1; transform:translateY(0);}
+.hero .emoji {
+  font-size: 55px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
 }
 
-/* COUNTDOWN MESSAGE */
-
-.intro {
-  background: #fff8fa;
+@keyframes pulse {
+  50% {transform: scale(1.2);}
 }
 
-.love-box {
-  max-width: 650px;
-  margin: auto;
+/* KOTAK */
+
+.box {
+  max-width: 680px;
+  margin: 25px auto;
   padding: 35px;
-  background: white;
   border-radius: 25px;
-  box-shadow: 0 8px 30px #e7548020;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  border: 1px solid #e7c4ff55;
+  box-shadow: 0 10px 40px #160d2533;
 }
 
-/* GALLERY */
-
-.gallery {
-  background: linear-gradient(#ffe4ec, #fff5f8);
-}
+/* GALERI */
 
 .photos {
-  max-width: 1000px;
-  margin: 35px auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 18px;
+  max-width: 1000px;
+  margin: 40px auto;
 }
 
 .photo {
-  background: white;
-  padding: 10px 10px 22px;
+  background: #f4e7ff;
+  color: #58356d;
+  padding: 9px 9px 18px;
   border-radius: 12px;
-  box-shadow: 0 6px 20px #00000012;
   transform: rotate(-2deg);
   transition: .4s;
+  box-shadow: 0 8px 25px #10051e55;
 }
 
 .photo:nth-child(even) {
@@ -153,117 +187,114 @@ button:hover {
 
 .photo:hover {
   transform: rotate(0) scale(1.06);
-  z-index: 2;
+  z-index: 5;
 }
 
 .photo img {
   width: 100%;
-  height: 230px;
+  height: 220px;
   object-fit: cover;
   border-radius: 7px;
 }
 
 .photo p {
-  font-size: 13px;
-  margin-top: 10px;
-  font-weight: 500;
+  color: #58356d;
+  font-size: 12px;
+  padding-top: 8px;
 }
 
-/* LETTER */
+/* SURAT */
 
 .letter {
-  background: #fff8fa;
-}
-
-.paper {
-  max-width: 650px;
+  text-align: left;
+  line-height: 2.2;
+  max-width: 680px;
   margin: 30px auto;
   padding: 35px;
-  background: #fff;
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(15px);
+  border: 1px solid #edceff66;
   border-radius: 20px;
-  box-shadow: 0 8px 35px #e7548025;
-  text-align: left;
-  line-height: 2;
 }
 
-.paper h3 {
-  font-family: 'Great Vibes', cursive;
-  color: #e75480;
-  font-size: 36px;
+.letter h3 {
+  font-size: 40px;
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
-/* DISTANCE */
-
-.distance {
-  background: linear-gradient(135deg, #ffc1d1, #ffe8ef);
-}
-
-.distance h2 {
-  color: #b52e60;
-}
+/* HATI */
 
 .big-heart {
   font-size: 75px;
-  animation: beat 1.2s infinite;
+  animation: beat 1.3s infinite;
 }
 
 @keyframes beat {
-  50% {transform:scale(1.2);}
+  50% {transform: scale(1.2);}
 }
 
-/* QUESTION */
-
-.question {
-  min-height: 75vh;
-  background: #fff5f8;
-}
-
-.question h2 {
-  font-size: 55px;
-}
-
-.answer {
-  margin: 12px;
-}
+/* JAWABAN */
 
 #result {
-  margin-top: 30px;
-  color: #e75480;
-  font-size: 20px;
+  margin-top: 25px;
+  font-size: 16px;
+  color: #f3d5ff;
   font-weight: 600;
+  line-height: 2;
+}
+
+/* HATI MELAYANG */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 /* FOOTER */
 
 footer {
-  background: #e75480;
-  color: white;
-  padding: 30px;
+  padding: 55px 20px;
+  background: rgba(15,5,25,.6);
   text-align: center;
 }
 
+footer h2 {
+  font-size: 45px;
+}
+
+/* MOBILE */
+
 @media(max-width:650px) {
   .photos {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 12px;
   }
 
   .photo img {
-    height: 170px;
+    height: 165px;
   }
 
-  section {
-    padding: 60px 15px;
-  }
-
-  .paper {
+  .box, .letter {
     padding: 22px;
   }
 
+  section {
+    padding: 65px 15px;
+  }
+
   h2 {
-    font-size: 40px;
+    font-size: 43px;
   }
 }
 </style>
@@ -271,288 +302,382 @@ footer {
 
 <body>
 
-<!-- PEMBUKA -->
-<section class="hero" id="home">
+<div id="stars"></div>
 
-  <div style="font-size:45px">💗 ✨ 💗</div>
+<!-- PEMBUKA -->
+
+<section class="hero">
+
+  <div class="emoji">💜🌙✨</div>
 
   <h1>Hai, Kamu...</h1>
 
   <p>
-    Ada sesuatu yang sudah lama ingin aku sampaikan.
-    Mungkin jarak memisahkan kita, tapi ada satu hal
-    yang tidak pernah berubah... perasaanku kepadamu.
+    Ada sesuatu yang ingin aku sampaikan.
+    Mungkin sekarang kita masih terpisah jarak,
+    tapi ada seseorang di sini yang punya
+    niat serius untuk kamu.
   </p>
 
-  <button onclick="document.getElementById('intro').scrollIntoView()">
-    Buka Pesanku ❤️
+  <button onclick="goTo('cerita')">
+    Buka Pesanku 💌
   </button>
 
-  <p style="margin-top:35px;font-size:13px">
-    Scroll perlahan ya, ada sesuatu untukmu 🥺
-  </p>
+  <p>Scroll perlahan, ya. Ini semua untukmu. 🥺</p>
 
 </section>
 
-<!-- INTRO -->
-<section class="intro" id="intro">
+<!-- CERITA -->
 
-  <h2>Sebuah Cerita...</h2>
+<section id="cerita">
 
-  <div class="love-box">
+  <h2>A Little Story 💜</h2>
+
+  <div class="box">
 
     <p>
-      Aku tahu kita tidak selalu bisa bertemu.
-      Tidak bisa setiap hari berjalan bersama,
-      tidak bisa saling menggenggam tangan,
-      dan tidak bisa selalu ada di samping satu sama lain.
+      Aku tahu hubungan jarak jauh bukan sesuatu
+      yang selalu mudah.
       <br><br>
-      Tapi anehnya, dari sekian banyak orang di dunia,
-      hatiku tetap memilih kamu. ❤️
+      Ada rasa rindu yang tidak bisa langsung
+      terobati, ada keinginan untuk bertemu
+      yang harus ditunda.
+      <br><br>
+      Tapi dari sekian banyak hal yang terjadi,
+      aku tetap ingin mengenalmu lebih jauh.
+      <br><br>
+      Karena bagiku, kamu bukan sekadar
+      seseorang yang datang untuk mengisi waktu.
+      Kamu adalah seseorang yang ingin aku
+      perjuangkan.
     </p>
 
   </div>
 
 </section>
 
-<!-- GALERI -->
-<section class="gallery">
+<!-- FOTO -->
+
+<section>
 
   <h2>My Favorite Person 📸</h2>
 
   <p>
-    Beberapa foto dari seseorang yang selalu berhasil
-    membuat hariku lebih indah.
+    Dua belas alasan kenapa aku selalu
+    tersenyum ketika melihatmu. 💜
   </p>
 
   <div class="photos">
 
     <div class="photo">
-      <img src="foto/foto1.jpg" alt="Kenangan 1">
-      <p>Senyummu ❤️</p>
+      <img src="foto/foto1.jpg" alt="Foto 1">
+      <p>My favorite smile 💜</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto2.jpg" alt="Kenangan 2">
-      <p>Kesukaanku 💗</p>
+      <img src="foto/foto2.jpg" alt="Foto 2">
+      <p>So beautiful 🌷</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto3.jpg" alt="Kenangan 3">
-      <p>Manis sekali 🥺</p>
+      <img src="foto/foto3.jpg" alt="Foto 3">
+      <p>My happiness ✨</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto4.jpg" alt="Kenangan 4">
-      <p>My happiness 🌷</p>
+      <img src="foto/foto4.jpg" alt="Foto 4">
+      <p>Always special 💗</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto5.jpg" alt="Kenangan 5">
-      <p>Orang favoritku 💕</p>
-    </div>
-
-    <div class="photo">
-      <img src="foto/foto6.jpg" alt="Kenangan 6">
-      <p>Always beautiful ✨</p>
-    </div>
-
-    <div class="photo">
-      <img src="foto/foto7.jpg" alt="Kenangan 7">
+      <img src="foto/foto5.jpg" alt="Foto 5">
       <p>My sunshine ☀️</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto8.jpg" alt="Kenangan 8">
-      <p>One and only ❤️</p>
+      <img src="foto/foto6.jpg" alt="Foto 6">
+      <p>One and only 💜</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto9.jpg" alt="Kenangan 9">
-      <p>Can't stop smiling 💗</p>
+      <img src="foto/foto7.jpg" alt="Foto 7">
+      <p>My favorite view 🌙</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto10.jpg" alt="Kenangan 10">
-      <p>My favorite view 🌹</p>
+      <img src="foto/foto8.jpg" alt="Foto 8">
+      <p>Can't stop smiling 🥺</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto11.jpg" alt="Kenangan 11">
-      <p>Precious person 🥰</p>
+      <img src="foto/foto9.jpg" alt="Foto 9">
+      <p>Precious person 💕</p>
     </div>
 
     <div class="photo">
-      <img src="foto/foto12.jpg" alt="Kenangan 12">
-      <p>Always you 💖</p>
+      <img src="foto/foto10.jpg" alt="Foto 10">
+      <p>Always you 💜</p>
+    </div>
+
+    <div class="photo">
+      <img src="foto/foto11.jpg" alt="Foto 11">
+      <p>My favorite human 🦋</p>
+    </div>
+
+    <div class="photo">
+      <img src="foto/foto12.jpg" alt="Foto 12">
+      <p>Until we meet ❤️</p>
     </div>
 
   </div>
 
 </section>
 
-<!-- CERITA LDR -->
-<section class="distance">
+<!-- JANJI BERTEMU -->
 
-  <div class="big-heart">❤️</div>
+<section>
 
-  <h2>Walaupun Kita Berjarak...</h2>
+  <div class="big-heart">💜</div>
 
-  <div class="love-box">
+  <h2>Until We Meet</h2>
+
+  <div class="box">
 
     <p>
-      Mungkin kita tidak bisa melihat matahari terbit
-      bersama-sama.
+      Aku punya satu harapan yang ingin
+      sekali aku wujudkan.
       <br><br>
-      Mungkin kita hanya bisa saling menyapa lewat layar.
-      Mungkin ada malam-malam ketika rasa rindu
-      terasa begitu berat.
+      Setelah urusan kerja selesai,
+      aku ingin datang menemuimu.
       <br><br>
-      Tapi aku percaya, jarak bukan alasan
-      untuk berhenti memperjuangkan seseorang.
+      Aku ingin melihatmu secara langsung,
+      bukan hanya lewat layar handphone.
       <br><br>
-      Aku ingin menjadi orang yang tetap kamu cari
-      ketika harimu sedang tidak baik-baik saja.
+      Aku ingin mendengar suaramu tanpa
+      harus melalui panggilan telepon.
       <br><br>
-      Aku ingin menjadi alasan kecil
-      di balik senyummu setiap hari.
+      Aku ingin duduk di sampingmu,
+      menggenggam tanganmu,
+      dan menikmati waktu bersama.
+      <br><br>
+      Semoga nanti tidak ada lagi kata
+      "kapan kita bertemu?"
+      Karena akhirnya kita sudah berada
+      di tempat yang sama.
+      <br><br>
+      <b>Jarak ini hanya sementara,
+      semoga tujuan kita tetap selamanya. 💜</b>
     </p>
 
   </div>
 
 </section>
 
-<!-- SURAT -->
-<section class="letter">
+<!-- SURAT SERIUS -->
 
-  <h2>Surat Untukmu 💌</h2>
+<section>
 
-  <div class="paper">
+  <h2>A Letter For You 💌</h2>
 
-    <h3>Dear You...</h3>
+  <div class="letter">
+
+    <h3>Dear My Future...</h3>
 
     Hai, kamu.
 
     <br><br>
 
-    Aku sebenarnya tidak tahu harus mulai dari mana.
-    Tapi ada satu hal yang ingin aku katakan.
+    Aku ingin kamu tahu bahwa aku tidak
+    sedang mempermainkan perasaanmu.
 
     <br><br>
 
-    Semakin hari aku semakin sadar bahwa kamu
-    adalah seseorang yang begitu istimewa bagiku.
+    Aku memang belum bisa hadir di sampingmu
+    sekarang. Masih ada pekerjaan dan
+    tanggung jawab yang harus aku selesaikan.
 
     <br><br>
 
-    Aku tidak menjanjikan hubungan yang selalu mudah.
-    Aku juga tidak menjanjikan bahwa kita tidak akan
-    pernah merasa lelah.
+    Tapi percayalah, aku punya niat untuk
+    datang dan bertemu denganmu setelah
+    semua urusan kerjaku selesai.
 
     <br><br>
 
-    Tapi aku ingin mencoba.
-    Aku ingin mengenalmu lebih jauh,
-    mendengarkan cerita-ceritamu,
-    menemanimu melewati hari-harimu,
-    dan suatu hari nanti bisa bertemu
-    tanpa harus terhalang jarak.
+    Aku mau seriusin kamu.
 
     <br><br>
 
-    Aku ingin suatu saat nanti,
-    kata "kapan kita bertemu?"
-    berubah menjadi "akhirnya kita bertemu."
+    Aku tidak ingin hanya menjadi seseorang
+    yang mengucapkan selamat pagi dan
+    selamat malam lewat pesan.
 
     <br><br>
 
-    <div style="text-align:center;color:#e75480">
-      Dengan penuh rasa,
-      <br>
-      Seseorang yang ingin dekat denganmu ❤️
-    </div>
+    Aku ingin menjadi seseorang yang bisa
+    menemanimu secara nyata, mendengarkan
+    keluh kesahmu, dan membangun masa depan
+    bersama jika kita sama-sama menginginkannya.
+
+    <br><br>
+
+    Aku tidak bisa menjanjikan semuanya
+    akan selalu mudah.
+
+    Tapi aku bisa berusaha untuk jujur,
+    menjaga kepercayaan, dan membuktikan
+    keseriusanku melalui tindakan.
+
+    <br><br>
+
+    Jadi, percayalah kepadaku.
+    Aku ingin pertemuan kita nanti menjadi
+    awal dari sesuatu yang lebih indah.
+
+    <br><br>
+
+    <center>
+      <b style="color:#eccdff">
+        With all my love,
+        <br>
+        Someone Who Wants To Be With You 💜
+      </b>
+    </center>
 
   </div>
 
 </section>
 
 <!-- PERTANYAAN -->
-<section class="question">
 
-  <h2>One Last Question...</h2>
+<section>
 
-  <p style="margin:25px auto;max-width:500px">
-    Setelah semua yang aku sampaikan,
-    ada satu pertanyaan yang ingin aku tanyakan.
-    <br><br>
-    <b>Maukah kamu menjadi seseorang
-    yang ingin aku perjuangkan,
-    meskipun kita terpisah oleh jarak?</b>
-  </p>
+  <div class="big-heart">💍</div>
 
-  <button class="answer" onclick="jawab('yes')">
-    IYA, MAU ❤️
-  </button>
+  <h2>One Last Question</h2>
 
-  <button class="answer" onclick="jawab('maybe')">
-    AKU MAU PIKIR-PIKIR 🥺
-  </button>
+  <div class="box">
 
-  <div id="result"></div>
+    <p>
+      Kalau nanti aku sudah menyelesaikan
+      semua urusan kerjaku dan datang
+      untuk menemuimu...
+      <br><br>
+
+      Apakah kamu mau memberiku kesempatan
+      untuk serius menjalani hubungan
+      dan membangun masa depan bersama?
+      <br><br>
+
+      Aku ingin mengenalmu lebih dalam,
+      bukan hanya untuk hari ini,
+      tapi juga untuk hari-hari yang akan datang.
+    </p>
+
+    <br>
+
+    <button onclick="answer('yes')">
+      IYA, AKU MAU 💜
+    </button>
+
+    <button onclick="answer('think')">
+      AKU MAU PIKIR-PIKIR 🥺
+    </button>
+
+    <div id="result"></div>
+
+  </div>
 
 </section>
 
+<!-- PENUTUP -->
+
 <footer>
 
-  <h2 style="color:white">I Choose You ❤️</h2>
+  <h2>Until We Meet Again 💜</h2>
 
   <p>
     Sejauh apa pun jarak kita,
-    semoga tujuan kita tetap sama.
+    semoga langkah kita selalu menuju
+    tujuan yang sama.
   </p>
 
-  <p style="margin-top:15px;font-size:12px">
-    Made with love, just for you 💗
-  </p>
+  <br>
+
+  <h2>Me + You = Our Future ✨</h2>
+
+  <p>Made with love, just for you.</p>
 
 </footer>
 
 <script>
 
-// ANIMASI HATI
+// BINTANG BERKELIP-KELIP
+
+const stars = document.getElementById("stars");
+
+for(let i=0; i<65; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.innerHTML = "✦";
+
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.fontSize = (8+Math.random()*14)+"px";
+  star.style.animationDelay = Math.random()*3+"s";
+
+  stars.appendChild(star);
+}
+
+// HATI MELAYANG
+
 function createHeart() {
-  const heart = document.createElement('div');
-  heart.className = 'heart';
-  heart.innerHTML = ['❤️','💗','💕','💖','🌸'][
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  heart.innerHTML = ["💜","💕","💗","✨","🤍"][
     Math.floor(Math.random()*5)
   ];
 
-  heart.style.left = Math.random()*100 + 'vw';
-  heart.style.fontSize = (15 + Math.random()*25) + 'px';
-  heart.style.animationDuration = (4 + Math.random()*5) + 's';
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.fontSize = (15+Math.random()*25)+"px";
+  heart.style.animationDuration = (5+Math.random()*5)+"s";
 
   document.body.appendChild(heart);
 
-  setTimeout(() => heart.remove(), 9000);
+  setTimeout(()=>heart.remove(),10000);
 }
 
-setInterval(createHeart, 500);
+setInterval(createHeart,500);
+
+// SCROLL
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
+}
 
 // JAWABAN
-function jawab(pilihan) {
-  const result = document.getElementById('result');
 
-  if (pilihan === 'yes') {
+function answer(choice) {
+
+  const result = document.getElementById("result");
+
+  if(choice === "yes") {
+
     result.innerHTML =
-      'YEEEAY! ❤️ Semoga ini menjadi awal cerita indah kita. Aku akan berusaha menjaganya. 🥺💕';
+    "Terima kasih sudah memberikan kesempatan itu. 💜 Semoga nanti kita bisa bertemu dan memulai cerita indah bersama. Aku akan berusaha membuktikan keseriusanku. 🥺";
 
-    for(let i=0; i<30; i++) {
-      setTimeout(createHeart, i*100);
+    for(let i=0;i<35;i++) {
+      setTimeout(createHeart,i*100);
     }
 
   } else {
+
     result.innerHTML =
-      'Tidak apa-apa, aku akan menghargai waktumu. Yang penting kamu tahu perasaanku. 💗';
+    "Tidak apa-apa. Aku menghargai perasaan dan keputusanmu. Aku tidak ingin memaksamu. Yang penting kamu sudah tahu niat baikku. 🤍";
+
   }
 }
 
